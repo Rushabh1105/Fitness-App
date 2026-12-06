@@ -76,6 +76,6 @@ public class UserService {
     }
 
     public Boolean existByKeycloakId(String userId) {
-        return userRepository.existKeycloakId(userId);
+        return userRepository.existsByKeyCloakId(userId);
     }
 }

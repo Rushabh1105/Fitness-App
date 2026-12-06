@@ -30,6 +30,7 @@ public class KeycloakUserSyncFilter implements WebFilter {
             userId = request.getKeyCloakId();
         }
         if(userId != null && token != null) {
+            String finalUserId = userId;
             return userService.validateUser(userId)
                     .flatMap(exists -> {
                         if(!exists) {
@@ -46,7 +47,7 @@ public class KeycloakUserSyncFilter implements WebFilter {
                     })
                     .then(Mono.defer(() -> {
                         ServerHttpRequest mutatedRequest = exchange.getRequest().mutate()
-                                .header("X-User-ID", userId)
+                                .header("X-User-ID", finalUserId)
                                 .build();
                         return chain.filter(exchange.mutate().request(mutatedRequest).build());
                     }));
@@ -61,7 +62,7 @@ public class KeycloakUserSyncFilter implements WebFilter {
             SignedJWT signedJWT = SignedJWT.parse(tokenWithoutBarer);
             JWTClaimsSet claims = signedJWT.getJWTClaimsSet();
 
-            return new RegisterRequest().builder()
+            return RegisterRequest.builder()
                     .email(claims.getStringClaim("email"))
                     .keyCloakId(claims.getStringClaim("sub"))
                     .password("dummy@12345")

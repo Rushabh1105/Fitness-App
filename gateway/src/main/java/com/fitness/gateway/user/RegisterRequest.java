@@ -6,9 +6,10 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
-@Builder
+@NoArgsConstructor
 public class RegisterRequest {
 
     @NotBlank(message = "Email is required")
@@ -23,5 +24,14 @@ public class RegisterRequest {
 
     private String firstName;
     private String lastName;
+
+    @Builder
+    public RegisterRequest(String email, String password, String keyCloakId, String firstName, String lastName) {
+        this.email = email;
+        this.password = password;
+        this.keyCloakId = keyCloakId;
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
 
 }
